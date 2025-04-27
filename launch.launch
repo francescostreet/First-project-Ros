@@ -1,5 +1,6 @@
 <launch>
-<param name= "use_sim_time" value="true"/>
+<param name= "use_sim_time" value="true"/> <!--to avoid tf buffer clearing in case of detected weird jumps back in time-->
+
 <node name="odometer" pkg="first_project" type="odometer"  output ="screen"/>
 <node name="gps_odometer" pkg="first_project" type="gps_odometer"  output ="screen"/>
 <node name="sector_times" pkg="first_project" type= "sector_times" output="screen"/>
