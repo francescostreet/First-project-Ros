@@ -1,0 +1,36 @@
+<launch>
+  <param name="/use_sim_time" value="true"/>
+  <!-- First front fix (degrees, degrees, metres) and initial course (radians). -->
+  <arg name="lat_r" default="45.618932386592405"/>
+  <arg name="lon_r" default="9.281178887031235"/>
+  <arg name="alt_r" default="229.04906147731415"/>
+  <arg name="initial_yaw" default="1.479325097372"/>
+  <arg name="steering_zero_deg" default="0.0"/>
+  <arg name="steering_ratio" default="32.0"/>
+  <arg name="start_time" default="1574431772.153121948"/>
+  <arg name="sector1_end" default="1574431910.043894"/>
+  <arg name="sector2_end" default="1574432019.849450"/>
+
+  <node name="odometer" pkg="first_project" type="odometer" output="screen">
+    <param name="initial_yaw" type="double" value="$(arg initial_yaw)"/>
+    <param name="steering_zero_deg" type="double" value="$(arg steering_zero_deg)"/>
+    <param name="steering_ratio" type="double" value="$(arg steering_ratio)"/>
+  </node>
+  <node name="gps_odometer" pkg="first_project" type="gps_odometer" output="screen">
+    <param name="lat_r" type="double" value="$(arg lat_r)"/>
+    <param name="lon_r" type="double" value="$(arg lon_r)"/>
+    <param name="alt_r" type="double" value="$(arg alt_r)"/>
+  </node>
+  <node name="sector_times" pkg="first_project" type="sector_times" output="screen">
+    <param name="lat_r" type="double" value="$(arg lat_r)"/>
+    <param name="lon_r" type="double" value="$(arg lon_r)"/>
+    <param name="alt_r" type="double" value="$(arg alt_r)"/>
+    <param name="start_time" type="double" value="$(arg start_time)"/>
+    <param name="sector1_end" type="double" value="$(arg sector1_end)"/>
+    <param name="sector2_end" type="double" value="$(arg sector2_end)"/>
+  </node>
+
+  <node pkg="tf2_ros" type="static_transform_publisher" name="static_tf_gps_odom"
+        args="0 0 0 0 0 0 odom gps_odom"/>
+  <node name="rviz" pkg="rviz" type="rviz" args="-d $(find first_project)/rviz/project_config.rviz"/>
+</launch>

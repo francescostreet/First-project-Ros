@@ -39,7 +39,7 @@ Visualization Manager:
   Class: ""
   Displays:
     - Alpha: 0.5
-      Cell Size: 1
+      Cell Size: 100
       Class: rviz/Grid
       Color: 160; 160; 164
       Enabled: true
@@ -53,7 +53,7 @@ Visualization Manager:
         Y: 0
         Z: 0
       Plane: XY
-      Plane Cell Count: 10
+      Plane Cell Count: 40
       Reference Frame: <Fixed Frame>
       Value: true
     - Class: rviz/TF
@@ -65,6 +65,8 @@ Visualization Manager:
         All Enabled: true
         gps_odom:
           Value: true
+        course_vehicle:
+          Value: true
         gps_vehicle:
           Value: true
         odom:
@@ -72,9 +74,9 @@ Visualization Manager:
         vehicle:
           Value: true
       Marker Alpha: 1
-      Marker Scale: 1
+      Marker Scale: 10
       Name: TF
-      Show Arrows: true
+      Show Arrows: false
       Show Axes: true
       Show Names: true
       Tree:
@@ -83,6 +85,8 @@ Visualization Manager:
             gps_vehicle:
               {}
           vehicle:
+            {}
+          course_vehicle:
             {}
       Update Interval: 0
       Value: true
@@ -102,21 +106,21 @@ Visualization Manager:
           Color: 204; 51; 204
           Scale: 1
           Value: true
-        Value: true
+        Value: false
       Enabled: true
-      Keep: 0
-      Name: Odometry
-      Position Tolerance: 0.10000000149011612
+      Keep: 10000
+      Name: Vehicle odometry
+      Position Tolerance: 5
       Queue Size: 10
       Shape:
         Alpha: 1
         Axes Length: 1
         Axes Radius: 0.10000000149011612
         Color: 0; 0; 255
-        Head Length: 0.05000000074505806
-        Head Radius: 0.009999999776482582
-        Shaft Length: 0.10000000149011612
-        Shaft Radius: 0.019999999552965164
+        Head Length: 5
+        Head Radius: 2
+        Shaft Length: 8
+        Shaft Radius: 1
         Value: Arrow
       Topic: /odom
       Unreliable: false
@@ -137,23 +141,58 @@ Visualization Manager:
           Color: 204; 51; 204
           Scale: 1
           Value: true
-        Value: true
+        Value: false
       Enabled: true
-      Keep: 0
-      Name: Odometry
-      Position Tolerance: 0.10000000149011612
+      Keep: 10000
+      Name: Front GPS
+      Position Tolerance: 5
       Queue Size: 10
       Shape:
         Alpha: 1
         Axes Length: 1
         Axes Radius: 0.10000000149011612
         Color: 255; 25; 0
-        Head Length: 0.05000000074505806
-        Head Radius: 0.009999999776482582
-        Shaft Length: 0.10000000149011612
-        Shaft Radius: 0.019999999552965164
+        Head Length: 5
+        Head Radius: 2
+        Shaft Length: 8
+        Shaft Radius: 1
         Value: Arrow
       Topic: /gps_odom
+      Unreliable: false
+      Value: true
+    - Angle Tolerance: 0.10000000149011612
+      Class: rviz/Odometry
+      Covariance:
+        Orientation:
+          Alpha: 0.5
+          Color: 255; 255; 127
+          Color Style: Unique
+          Frame: Local
+          Offset: 1
+          Scale: 1
+          Value: true
+        Position:
+          Alpha: 0.30000001192092896
+          Color: 204; 51; 204
+          Scale: 1
+          Value: true
+        Value: false
+      Enabled: true
+      Keep: 10000
+      Name: GPS course aided
+      Position Tolerance: 5
+      Queue Size: 10
+      Shape:
+        Alpha: 1
+        Axes Length: 1
+        Axes Radius: 0.10000000149011612
+        Color: 0; 225; 155
+        Head Length: 5
+        Head Radius: 1.4
+        Shaft Length: 8
+        Shaft Radius: 0.7
+        Value: Arrow
+      Topic: /course_odom
       Unreliable: false
       Value: true
   Enabled: true
@@ -193,10 +232,10 @@ Visualization Manager:
       Invert Z Axis: false
       Name: Current View
       Near Clip Distance: 0.009999999776482582
-      Scale: 176.34901428222656
+      Scale: 0.24
       Target Frame: <Fixed Frame>
-      X: -0.030696498230099678
-      Y: 0.1253102570772171
+      X: 1250
+      Y: 125
     Saved: ~
 Window Geometry:
   Displays:
